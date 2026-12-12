@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.1]
+
+### Changed
+
+- Dependencies updated (imapflow, mailparser, marked, unpdf, ical-generator,
+  @fastify/swagger, @fastify/swagger-ui and others); newer `node:26-slim` base image.
+
 ## [0.5.0]
 
 ### Added
