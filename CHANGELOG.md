@@ -10,8 +10,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Security
 
-- Updated packages with known vulnerabilities, among them domutils (HTML of received mail could
-  cause excessive CPU use), body-parser, hono, qs and cross-spawn.
+- Updated bundled packages with known vulnerabilities, among them domutils, body-parser, hono, qs
+  and cross-spawn. No way to exploit them through the gateway is known.
 
 ### Changed
 
