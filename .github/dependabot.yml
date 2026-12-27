@@ -18,3 +18,7 @@ updates:
     groups:
       dependencies:
         patterns: ['*']
+    ignore:
+      # fastify-type-provider-zod 7 still requires openapi-types 12
+      - dependency-name: openapi-types
+        update-types: ['version-update:semver-major']
