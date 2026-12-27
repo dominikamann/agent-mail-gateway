@@ -6,6 +6,21 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.2]
+
+### Security
+
+- Updated packages with known vulnerabilities, among them domutils (HTML of received mail could
+  cause excessive CPU use), body-parser, hono, qs and cross-spawn.
+
+### Changed
+
+- Received mail with a malformed `From` header, such as `other@example.org <boss@example.com>`
+  without quotes or text after the address, no longer counts as sent by that address, so the
+  allow-list refuses it.
+- Dependencies updated (nodemailer 11, mailparser, imapflow, marked, ical-generator,
+  @modelcontextprotocol/sdk and others); newer `node:26-slim` base image.
+
 ## [0.5.1]
 
 ### Changed
