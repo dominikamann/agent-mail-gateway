@@ -57,4 +57,21 @@ describe('parseIcs nested components', () => {
     // Event properties after the alarm are still read.
     expect(parsed?.location).toBe('Clinic');
   });
+
+  it('still reads the event when the alarm is never closed', () => {
+    const parsed = parseIcs(
+      [
+        'BEGIN:VCALENDAR',
+        'BEGIN:VEVENT',
+        'UID:evt-3',
+        'SUMMARY:Dentist',
+        'DTSTART:20261010T120000Z',
+        'BEGIN:VALARM',
+        'SUMMARY:Reminder: Dentist',
+        'END:VEVENT',
+        'END:VCALENDAR',
+      ].join('\r\n'),
+    );
+    expect(parsed?.title).toBe('Dentist');
+  });
 });

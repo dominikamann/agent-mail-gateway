@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.3]
+
 ### Fixed
 
 - Calendar invites with a reminder (`VALARM`) no longer lose their description to the

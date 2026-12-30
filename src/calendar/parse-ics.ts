@@ -202,11 +202,12 @@ export function parseIcs(text: string, floatingZone = 'UTC'): ParsedIcs | null {
     else if (p.name === 'BEGIN' && p.value.trim().toUpperCase() === 'VEVENT' && !done && !inEvent)
       inEvent = true;
     else if (p.name === 'BEGIN' && inEvent) nested += 1;
-    else if (p.name === 'END' && inEvent && nested > 0) nested -= 1;
     else if (p.name === 'END' && p.value.trim().toUpperCase() === 'VEVENT' && inEvent) {
+      // Also ends the event when a nested component was never closed.
       inEvent = false;
       done = true;
-    } else if (inEvent && nested === 0) {
+    } else if (p.name === 'END' && inEvent && nested > 0) nested -= 1;
+    else if (inEvent && nested === 0) {
       switch (p.name) {
         case 'UID':
           ev.uid = p.value.trim();
