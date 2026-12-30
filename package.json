@@ -75,5 +75,10 @@
     "icalendar",
     "self-hosted",
     "hermes-agent"
-  ]
+  ],
+  "overrides": {
+    "@fastify/static": {
+      "glob": "^14.0.6"
+    }
+  }
 }
