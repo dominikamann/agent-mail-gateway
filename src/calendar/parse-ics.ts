@@ -184,6 +184,12 @@ export function parseIcs(text: string, floatingZone = 'UTC'): ParsedIcs | null {
     .split('\n');
   let method: string | null = null;
   let inEvent = false;
+  // Depth of components nested inside the VEVENT (VALARM reminders). Their
+  // properties belong to the nested component, not the event: a display
+  // alarm's DESCRIPTION ("This is an event reminder") must not replace the
+  // event description, and an email alarm's SUMMARY/ATTENDEE are not the
+  // event's either.
+  let nested = 0;
   let done = false;
   const ev: Partial<ParsedIcs> & { attendees: ParsedIcs['attendees']; duration?: number | null } = {
     attendees: [],
@@ -193,12 +199,14 @@ export function parseIcs(text: string, floatingZone = 'UTC'): ParsedIcs | null {
     const p = parseLine(line.trim());
     if (!p) continue;
     if (p.name === 'METHOD' && !inEvent) method = p.value.trim().toUpperCase();
-    else if (p.name === 'BEGIN' && p.value.trim().toUpperCase() === 'VEVENT' && !done)
+    else if (p.name === 'BEGIN' && p.value.trim().toUpperCase() === 'VEVENT' && !done && !inEvent)
       inEvent = true;
+    else if (p.name === 'BEGIN' && inEvent) nested += 1;
+    else if (p.name === 'END' && inEvent && nested > 0) nested -= 1;
     else if (p.name === 'END' && p.value.trim().toUpperCase() === 'VEVENT' && inEvent) {
       inEvent = false;
       done = true;
-    } else if (inEvent) {
+    } else if (inEvent && nested === 0) {
       switch (p.name) {
         case 'UID':
           ev.uid = p.value.trim();

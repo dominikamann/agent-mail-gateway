@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Calendar invites with a reminder (`VALARM`) no longer lose their description to the
+  reminder text, and an email-action reminder's subject and recipient no longer replace the
+  event title or join its attendees. Properties of components nested inside the event are
+  now ignored when reading the event.
+
 ## [0.5.2]
 
 ### Security
